@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Prediction System </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../static/styles.css">
+    <!-- Phosphor Icons for modern sleek icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-box">
+                <i class="ph ph-bank"></i>
+            </div>
+            <h1>Loan Approval Prediction System</h1>
+            <p>Smart risk assessment powered by Machine Learning</p>
+        </header>
+
+        <main class="glass-panel">
+            <form id="loanForm">
+                <div class="form-grid">
+                    <!-- Personal Details -->
+                    <div class="input-group">
+                        <label for="Gender"><i class="ph ph-user"></i> Gender</label>
+                        <select id="Gender" name="Gender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Married"><i class="ph ph-rings"></i> Marital Status</label>
+                        <select id="Married" name="Married" required>
+                            <option value="Yes">Married</option>
+                            <option value="No">Single</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Dependents"><i class="ph ph-users"></i> Dependents</label>
+                        <select id="Dependents" name="Dependents" required>
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3+">3+</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Education"><i class="ph ph-graduation-cap"></i> Education</label>
+                        <select id="Education" name="Education" required>
+                            <option value="Graduate">Graduate</option>
+                            <option value="Not Graduate">Not Graduate</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Self_Employed"><i class="ph ph-briefcase"></i> Self Employed</label>
+                        <select id="Self_Employed" name="Self_Employed" required>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Property_Area"><i class="ph ph-house"></i> Property Area</label>
+                        <select id="Property_Area" name="Property_Area" required>
+                            <option value="Urban">Urban</option>
+                            <option value="Semiurban">Semiurban</option>
+                            <option value="Rural">Rural</option>
+                        </select>
+                    </div>
+
+                    <!-- Financial Details -->
+                    <div class="input-group">
+                        <label for="ApplicantIncome"><i class="ph ph-wallet"></i> Monthly Income (₹)</label>
+                        <input type="number" id="ApplicantIncome" name="ApplicantIncome" placeholder="e.g. 50000"
+                            required min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="CoapplicantIncome"><i class="ph ph-users-three"></i> Co-applicant Income (₹)</label>
+                        <input type="number" id="CoapplicantIncome" name="CoapplicantIncome" placeholder="e.g. 20000"
+                            value="0" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="LoanAmount"><i class="ph ph-currency-dollar"></i> Loan Amount (in thousands)</label>
+                        <input type="number" id="LoanAmount" name="LoanAmount" placeholder="e.g. 1000" required min="1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Loan_Amount_Term"><i class="ph ph-calendar"></i> Loan Term (days)</label>
+                        <input type="number" id="Loan_Amount_Term" name="Loan_Amount_Term" value="360" required
+                            min="12">
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label for="Credit_History"><i class="ph ph-credit-card"></i> Credit History</label>
+                        <div class="radio-group">
+                            <label class="radio-card">
+                                <input type="radio" name="Credit_History" value="1" checked>
+                                <span class="content">
+                                    <i class="ph ph-check-circle"></i> Good History
+                                </span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="Credit_History" value="0">
+                                <span class="content">
+                                    <i class="ph ph-x-circle"></i> No History
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>Evaluate Application</span>
+                    <i class="ph ph-arrow-right"></i>
+                </button>
+            </form>
+
+            <div id="resultBox" class="result-box hidden">
+                <div class="result-header">
+                    <div id="resultIcon" class="result-icon"></div>
+                    <h2 id="resultTitle">Prediction Result</h2>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-labels">
+                        <span>Rejection Risk</span>
+                        <span>Approval Confidence</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="rejectionFill" class="fill reject-fill"></div>
+                        <div id="approvalFill" class="fill approve-fill"></div>
+                    </div>
+                    <div class="progress-values">
+                        <span id="rejectionVal">0%</span>
+                        <span id="approvalVal">0%</span>
+                    </div>
+                </div>
+
+                <button type="button" class="reset-btn" id="resetBtn">Check Another</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../static/script.js"></script>
+</body>
+
+</html>
